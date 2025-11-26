@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>APSO Portfolio Optimizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Adaptive PSO Portfolio Optimizer</h1>
+        <form method="post" action="/result">
+            <label>Select Stocks:</label><br>
+            <div class="stock-list">
+                {% for stock in stocks %}
+                    <label class="stock-checkbox">
+                        <input type="checkbox" name="stocks" value="{{ stock }}"> {{ stock.replace('.csv', '') }}
+                    </label>
+                {% endfor %}
+            </div>
+            <button type="submit">🚀 Optimize Portfolio</button>
+        </form>
+    </div>
+</body>
+</html>

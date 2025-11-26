@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+</head>
+<body>
+    <h2>Optimized Portfolio Weights</h2>
+    <ul>
+        {% for name, weight in weights %}
+        <li>{{ name }}: {{ (weight * 100)|round(2) }}%</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Portfolio Risk Metrics</h2>
+    <ul>
+        {% for name, value in risks %}
+        <li>{{ name }}: {{ value|round(4) }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Visualizations</h2>
+    <img src="{{ url_for('static', filename='pie_chart.png') }}" alt="Pie Chart">
+    <img src="{{ url_for('static', filename='cum_return.png') }}" alt="Cumulative Returns">
+    <img src="{{ url_for('static', filename='risk_chart.png') }}" alt="Risk Chart">
+    <br>
+<a href="/" style="text-decoration: none;">
+    <button style="padding: 10px 20px; background-color: #2980b9; color: white; border: none; border-radius: 6px;">🔙 Back</button>
+</a>
+
+</body>
+</html>
